@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>毛線拆拆樂：三合一編織版｜動物・風景・名畫全收錄</title>
+  <meta name="description" content="超療癒毛線編織消除益智！點擊線軸把乳牛、小白狗、富士山、海邊日落、星空名畫與愛心鑽石一排排拆光滑落。線軸槽集滿 3 個同色自動「合成超級線軸」雙倍速拆線＋釋放 2 格空間！免下載即玩。">
+  <meta property="og:title" content="毛線拆拆樂：三合一編織版">
+  <meta property="og:description" content="3 同色線軸自動合成超級線軸！8 大主題（動物／景觀／形狀／名畫）超療癒拆毛線。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f3a6c8">
+  <style>
+    :root {
+      --bg-pink: #fde4ea;
+      --bg-pink2: #f8d2dc;
+      --heart: rgba(235, 162, 184, 0.32);
+      --wood-light: #f6e3be;
+      --wood-mid: #d9b072;
+      --wood-dark: #9c7238;
+      --plaque-top: #c98650;
+      --plaque-bot: #8c5224;
+      --dock-pink: #ee72b0;
+      --dock-pink-d: #b8427f;
+      --gold: #ffd43b;
+      --ink: #382330;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #e6bcc8; color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    #app {
+      position: relative; width: 100%; height: 100dvh; max-width: 460px; margin: 0 auto;
+      display: flex; flex-direction: column;
+      background-color: var(--bg-pink);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 29s-7-4.6-7-9.6c0-2.6 2-4.4 4.2-4.4 1.3 0 2.3.7 2.8 1.6.5-.9 1.5-1.6 2.8-1.6 2.2 0 4.2 1.8 4.2 4.4 0 5-7 9.6-7 9.6z' fill='%23ecabc0' fill-opacity='0.28'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #fee8ed 0%, #f8d4de 100%);
+      background-size: 44px 44px, 100% 100%;
+      box-shadow: 0 0 42px rgba(90, 40, 60, 0.25);
+      overflow: hidden;
+    }
+
+    /* Top bar matching the video: wooden level plaque centered with blue progress bar */
+    .top-bar {
+      flex-shrink: 0; padding: 8px 10px 0;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      z-index: 12;
+    }
+    .top-left {
+      display: flex; align-items: center; justify-content: flex-start;
+    }
+    .theme-chip {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(184, 66, 127, 0.25);
+      border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; color: #7a2d55;
+      white-space: nowrap; max-width: 118px; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .level-pill {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--plaque-top), var(--plaque-bot));
+      border: 2.5px solid #f7e2c1; border-radius: 999px;
+      padding: 4px 26px 4px 26px; font-size: 14px; font-weight: 900; color: #fff;
+      text-shadow: 0 1.5px 0 rgba(60,25,5,0.9), 0 0 2px rgba(60,25,5,0.9);
+      box-shadow: 0 3px 0 #663814, 0 5px 10px rgba(0,0,0,0.2);
+      white-space: nowrap;
+      margin-bottom: -10px;
+      min-width: 148px; text-align: center;
+    }
+    .level-progress {
+      position: absolute; left: 3px; top: 3px; bottom: 3px; width: 0%;
+      background: linear-gradient(180deg, #5cc2ff 0%, #1d8cf8 100%);
+      border-radius: 999px;
+      transition: width 0.2s ease-out;
+      z-index: 0;
+    }
+    .level-pill span.lvl-txt { position: relative; z-index: 1; }
+    .top-btns { display: flex; justify-content: flex-end; gap: 5px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2.5px solid #ffe6f7;
+      background: linear-gradient(180deg, #df48cc, #a21c96);
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 0 #6b0f62, 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .icon-btn:active { transform: translateY(2px); }
+
+    /* Birch-wood Scroll Tapestry Frame */
+    .art-wrap {
+      flex: 0 0 auto; padding: 0 12px 2px; display: flex; justify-content: center; position: relative;
+      z-index: 6;
+    }
+    .scroll-frame {
+      position: relative; width: 100%; max-width: 376px;
+      background: linear-gradient(90deg, var(--wood-dark) 0%, var(--wood-light) 35%, var(--wood-mid) 70%, var(--wood-dark) 100%);
+      border-radius: 3px; padding: 4px 6px 5px;
+      box-shadow: 0 8px 18px rgba(90, 40, 60, 0.24);
+    }
+    .scroll-frame::before {
+      content: ""; position: absolute; top: -5px; left: -11px; right: -11px; height: 10px;
+      background: linear-gradient(180deg, #faebd0 0%, #d8ab6a 58%, #91652c 100%);
+      border-radius: 999px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.24), inset 0 1px 1px rgba(255,255,255,0.75);
+      z-index: 3;
+    }
+    .scroll-frame::after {
+      content: ""; position: absolute; bottom: -4px; left: -9px; right: -9px; height: 8px;
+      background: linear-gradient(180deg, #f5deb8 0%, #cb9a57 58%, #855b26 100%);
+      border-radius: 999px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.22), inset 0 1px 1px rgba(255,255,255,0.5);
+      z-index: 3;
+    }
+    .art-inner {
+      position: relative; border-radius: 2px; overflow: hidden;
+      background: #232026;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.35);
+    }
+    /* Floating yellow star + dark translucent pill score matching video */
+    .score-float {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 5; pointer-events: none;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(34, 30, 38, 0.54);
+      border-radius: 999px; padding: 1.5px 13px 1.5px 4px;
+      color: #fff; font-size: 16px; font-weight: 900;
+      text-shadow: 0 1.5px 0 rgba(0,0,0,0.75);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+    }
+    .score-float svg { width: 24px; height: 24px; filter: drop-shadow(0 1.5px 1.5px rgba(0,0,0,0.38)); }
+
+    canvas#artCanvas {
+      display: block; width: 100%; height: auto; aspect-ratio: 1 / 0.9;
+    }
+    canvas#fxCanvas {
+      position: fixed; inset: 0; pointer-events: none; z-index: 30;
+      width: 100%; height: 100%;
+    }
+
+    /* Middle Spool Dock: 6 soft-pink recessed trays + lime-green '+' button */
+    .dock-row {
+      flex-shrink: 0; padding: 12px 10px 8px;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      z-index: 6;
+    }
+    .dock-slots { display: flex; gap: 5px; flex: 1; justify-content: center; }
+    .slot {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: linear-gradient(180deg, #f385bc 0%, #e463a5 100%);
+      border: 2px solid #f9b6d7;
+      box-shadow: inset 0 2px 4px rgba(130, 25, 78, 0.28), 0 3px 0 #b8427f;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .slot.super-glow {
+      border-color: #ffe066;
+      box-shadow: 0 0 12px rgba(255, 212, 59, 0.95), 0 3px 0 #c98f00;
+    }
+    .add-slot-btn {
+      width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;
+      border: 2.5px solid #3c7a04;
+      background: linear-gradient(180deg, #b8ff29 0%, #7ce30b 55%, #55bd00 100%);
+      color: #fff; font-size: 28px; font-weight: 900; line-height: 1;
+      text-shadow: 0 2px 0 #2e6600;
+      box-shadow: 0 3px 0 #2c6100, inset 0 2px 0 rgba(255,255,255,0.68);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .add-slot-btn:active { transform: translateY(2px); }
+    .add-slot-btn:disabled { opacity: 0.4; filter: grayscale(0.6); cursor: not-allowed; }
+
+    /* Chunky 3D Hourglass Toy Bobbin Spools */
+    .spool-btn {
+      position: relative; border: none; background: transparent; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: default; outline: none;
+    }
+    .spool-btn.front {
+      width: 58px; height: 62px; cursor: pointer;
+      animation: bob 2s ease-in-out infinite alternate;
+    }
+    .spool-btn.front:active { transform: scale(0.92); }
+    .spool-btn.locked {
+      width: 50px; height: 50px;
+    }
+    .spool-btn.in-dock {
+      width: 48px; height: 54px; margin-top: -8px;
+    }
+    .spool-btn svg {
+      width: 100%; height: 100%; overflow: visible;
+      filter: drop-shadow(0 2.5px 2px rgba(60, 20, 40, 0.28));
+    }
+    .spool-btn.super svg {
+      filter: drop-shadow(0 0 6px rgba(255, 212, 59, 0.95)) drop-shadow(0 2.5px 2px rgba(0,0,0,0.28));
+    }
+    .star-mark {
+      position: absolute; top: -8px; right: -4px; font-size: 14px; z-index: 4; pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+    }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+    /* Bottom 4-Column Bobbin Queue */
+    .queue-area {
+      flex: 1; min-height: 0; padding: 6px 20px 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      align-items: start; justify-items: center; overflow: hidden;
+    }
+    .col { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+    .col-empty { font-size: 11px; color: rgba(130, 50, 88, 0.42); font-weight: 800; padding-top: 22px; }
+
+    /* Bottom Booster Bar matching the video: thin purple bottom edge + cream magenta-rimmed buttons */
+    .booster-bar {
+      flex-shrink: 0; padding: 4px 28px max(10px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(252,226,234,0) 0%, #c83ab8 76%, #941f96 100%);
+      display: flex; justify-content: space-around; align-items: flex-end;
+      position: relative; z-index: 10;
+    }
+    .boost-btn {
+      position: relative; width: 64px; height: 60px; border-radius: 17px;
+      border: 3px solid #d42fb3;
+      background: linear-gradient(180deg, #fffdf9 0%, #f5e5dc 100%);
+      box-shadow: 0 4px 0 #7b1870, 0 6px 12px rgba(90, 20, 70, 0.25), inset 0 2px 0 #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; padding: 2px;
+    }
+    .boost-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7b1870; }
+    .boost-btn svg { width: 38px; height: 38px; }
+    .boost-btn small { display: none; }
+    .boost-btn:disabled { opacity: 0.45; filter: grayscale(0.65); cursor: not-allowed; }
+    .boost-badge {
+      position: absolute; bottom: -5px; right: -5px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(180deg, #ff5468, #d9142c);
+      border: 2px solid #fff;
+      color: #fff; font-size: 12px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Cozy pastel & wooden modals */
+    .overlay {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(66, 30, 52, 0.65); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.hidden { display: none; }
+    .modal {
+      width: 100%; max-width: 372px;
+      background: linear-gradient(180deg, #fff6f8 0%, #fce6ee 100%);
+      border: 3.5px solid #e672ae; border-radius: 24px; padding: 22px 20px;
+      text-align: center; box-shadow: 0 18px 42px rgba(70, 20, 48, 0.35), inset 0 2px 0 #fff;
+      color: #542840;
+    }
+    .modal h1 { margin: 0 0 8px; font-size: 22px; color: #b52b73; font-weight: 900; }
+    .modal p { margin: 0 0 14px; font-size: 13.5px; color: #6e3b56; line-height: 1.55; font-weight: 600; }
+    .merge-tip {
+      background: #fff5cf; border: 2px dashed #e0a316; border-radius: 14px;
+      padding: 9px 11px; font-size: 12px; font-weight: 800; color: #825200; margin-bottom: 14px;
+    }
+    .primary-btn {
+      width: 100%; border: 2.5px solid #3c7a04; border-radius: 14px; padding: 13px; font-size: 16px; font-weight: 900;
+      color: #fff; background: linear-gradient(180deg, #b2fa26 0%, #58c200 100%);
+      text-shadow: 0 1.5px 0 #2e6600;
+      box-shadow: 0 4px 0 #2b5e00; cursor: pointer;
+    }
+    .primary-btn:active { transform: translateY(2px); }
+    .secondary-btn {
+      width: 100%; margin-top: 8px; border: 2px solid #df7cb0; border-radius: 12px;
+      padding: 10px; font-size: 13px; font-weight: 800; color: #a8286b;
+      background: rgba(255,255,255,0.82); cursor: pointer;
+    }
+    .toast {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+      background: rgba(68, 22, 58, 0.92); border: 2px solid var(--gold); color: var(--gold);
+      padding: 6px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 900;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 60; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="theme-chip" id="themeChip" style="display:none">🐾 動物｜農場乳牛</div>
+      </div>
+      <div class="level-pill" id="levelPill"><div class="level-progress" id="levelProgress"></div><span class="lvl-txt" id="levelText">第 1 關</span></div>
+      <div class="top-btns">
+        <button class="icon-btn" id="muteBtn" aria-label="切換音效">🔊</button>
+        <button class="icon-btn" id="restartBtn" aria-label="重開本關">↺</button>
+      </div>
+    </header>
+
+    <section class="art-wrap">
+      <div class="scroll-frame">
+        <div class="art-inner">
+          <div class="score-float">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20.2l1.2-6.5L2.5 9.1l6.6-.9z" fill="#ffd83b" stroke="#c87d00" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12 4.6l1.7 3.6 3.9.5-2.8 2.7" fill="none" stroke="#fff7b0" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <span id="scoreVal">0</span>
+          </div>
+          <canvas id="artCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="dock-row">
+      <div class="dock-slots" id="dockSlots"></div>
+      <button class="add-slot-btn" id="addSlotBtn" title="擴充 1 格槽位">+</button>
+    </section>
+
+    <section class="queue-area" id="queueArea"></section>
+
+    <footer class="booster-bar">
+      <button class="boost-btn" id="boostClear" title="超級拆線">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="11" y="10" width="22" height="24" rx="5" fill="#9c3ef2" stroke="#5b1599" stroke-width="2.2"/>
+          <path d="M12 16h20M12 22h20M12 28h20" stroke="#e4bfff" stroke-width="2"/>
+          <ellipse cx="22" cy="10" rx="13" ry="4.5" fill="#ffc933" stroke="#995b00" stroke-width="2.2"/>
+          <ellipse cx="22" cy="34" rx="13" ry="4.5" fill="#ffb31a" stroke="#995b00" stroke-width="2.2"/>
+          <path d="M31 24c6 0 7 6 3 9" fill="none" stroke="#ff55a3" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <small>拆線</small><span class="boost-badge" id="cntClear">1</span>
+      </button>
+      <button class="boost-btn" id="boostShuffle" title="洗牌">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M9 19c1-7 7-11 14-11 5 0 9 2 11 6" fill="none" stroke="#ff408c" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M37 8l-2 10-10-2" fill="#ff408c"/>
+          <path d="M35 25c-1 7-7 11-14 11-5 0-9-2-11-6" fill="none" stroke="#9c42ff" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M7 36l2-10 10 2" fill="#9c42ff"/>
+        </svg>
+        <small>洗牌</small><span class="boost-badge" id="cntShuffle">1</span>
+      </button>
+      <button class="boost-btn" id="boostMagnet" title="磁鐵">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M12 13v11a10 10 0 0 0 20 0V13" fill="none" stroke="#9230e0" stroke-width="8.5" stroke-linecap="butt"/>
+          <path d="M12 13v11a10 10 0 0 0 20 0V13" fill="none" stroke="#cb78ff" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="7.5" y="8" width="9" height="7" rx="2" fill="#d9e0ea" stroke="#535d6e" stroke-width="1.8"/>
+          <rect x="27.5" y="8" width="9" height="7" rx="2" fill="#d9e0ea" stroke="#535d6e" stroke-width="1.8"/>
+        </svg>
+        <small>磁鐵</small><span class="boost-badge" id="cntMagnet">1</span>
+      </button>
+    </footer>
+
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="startOverlay">
+      <div class="modal">
+        <h1>🧶 毛線拆拆樂：三合一</h1>
+        <p>
+          每次關卡都是不同主題——<strong>動物、景觀、形狀、名畫</strong>！<br>
+          點選最前排線軸，從最底排一路把編織畫<strong>拆解下滑</strong>！
+        </p>
+        <div class="merge-tip">
+          ✨ <strong>三同色自動合成！</strong><br>
+          槽位裡集滿 3 個同色線軸會立即合成「⭐ 超級線軸」：<br>
+          容量合併、<strong>2 倍速狂拆</strong>、還幫你<strong>空出 2 格槽位</strong>！
+        </div>
+        <button class="primary-btn" id="startBtn">▶ 開始玩第 1 關</button>
+      </div>
+    </div>
+
+    <!-- End Overlay -->
+    <div class="overlay hidden" id="endOverlay">
+      <div class="modal">
+        <h1 id="endTitle">🎉 完美拆完！</h1>
+        <p id="endDesc">這幅毛線畫被你拆得一乾二淨！</p>
+        <button class="primary-btn" id="nextBtn">▶ 挑戰下一幅主題</button>
+        <button class="secondary-btn" id="replayBtn">↺ 再玩一次本關</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">提示</div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      const SAVE_KEY = "wool_merge_save_v3";
+
+      const PALETTE = {
+        G: { name: "嫩綠", fill: "#8de82c", light: "#c9ff80", dark: "#5cb814", shadow: "#3a7808" },
+        K: { name: "炭黑", fill: "#242228", light: "#4a4652", dark: "#141217", shadow: "#070609" },
+        W: { name: "奶白", fill: "#f7f4ec", light: "#ffffff", dark: "#d4ccc0", shadow: "#a3998b" },
+        P: { name: "粉膚", fill: "#f7c2a8", light: "#ffe6d9", dark: "#d18f71", shadow: "#9c6248" },
+        Y: { name: "亮黃", fill: "#ffe042", light: "#fff7a8", dark: "#cca614", shadow: "#8c6e05" },
+        O: { name: "夕橘", fill: "#ff8c33", light: "#ffc999", dark: "#c95b0c", shadow: "#8a3a04" },
+        R: { name: "莓紅", fill: "#f04f67", light: "#ffa3b1", dark: "#b5263d", shadow: "#7a1223" },
+        B: { name: "晴藍", fill: "#48a9f8", light: "#a8dcff", dark: "#1e74ba", shadow: "#10497a" },
+        N: { name: "海藍", fill: "#1f3c88", light: "#4f72c7", dark: "#112252", shadow: "#081230" },
+        V: { name: "葡紫", fill: "#9b51e0", light: "#d5adff", dark: "#6826a8", shadow: "#411170" },
+        C: { name: "焦棕", fill: "#b06d3c", light: "#e0a579", dark: "#7a441f", shadow: "#4d270f" }
+      };
+
+      /* 8 Diverse Themes: Animals, Landscapes, Shapes, Paintings! (20 rows x 18 cols) */
+      const THEMES = [
+        {
+          cat: "🐾 動物", name: "農場乳牛",
+          bg1: "#f8b4d0", bg2: "#fce0ec",
+          rows: [
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGKGGGGGGGKGGGG",
+            "GGGGKYKGGGGGGKYKGG",
+            "GGGGKYKKKKKKKYKGGG",
+            "GGGKWWKKKKWWKKKKGG",
+            "GGKKWWWWWWWWWWWWKG",
+            "GGKWWKKWWWWKKWWKKG",
+            "GGKWWWWWWWWWWWWKKG",
+            "GGGKWWPPPPPPWWKKGG",
+            "GGGKWWPPKPKPWWKKGG",
+            "GGGKWWPPPPPPWWKGGG",
+            "GGKWWWWWWWWWWWWKGG",
+            "GKKWWKKWWWWWWKKWKG",
+            "GKWWKKWWWWWWWWKKWG",
+            "GKWWKWWWWWWWWWKKWG",
+            "GGKKKWWKKKKWWKKKGG",
+            "GGKWWWWKKKKWWWWKGG",
+            "GGKKKKGGGGGGKKKKGG",
+            "GGGGGGGGGGGGGGGGGG"
+          ]
+        },
+        {
+          cat: "🗻 景觀", name: "富士山晨光",
+          bg1: "#9cd8ff", bg2: "#e1f4ff",
+          rows: [
+            "BBBBBBBBBBBBBBBBBB",
+            "BBBRRRBBBBBBWWBBBB",
+            "BBRRRRRBBBBWWWWBBB",
+            "BBBRRRBBBBBBBBBBBB",
+            "BBBBBBBBWWBBBBBBBB",
+            "BBBBBBBWWWWBBBBBBB",
+            "BBBBBBWWWWWWBBBBBB",
+            "BBBBBWWBWWBWWBBBBB",
+            "BBBBNNNWWWWNNNBBBB",
+            "BBBNNNNNNNNNNNNBBB",
+            "BBNNNNNNNNNNNNNNBB",
+            "BNNNNNNNNNNNNNNNNB",
+            "NNNNNNNNNNNNNNNNNN",
+            "WWWWWWWWWWWWWWWWWW",
+            "BBBBBBBBBBBBBBBBBB",
+            "BBBWWBBBBBBBWWBBBB",
+            "BBBBBBBBBBBBBBBBBB",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG"
+          ]
+        },
+        {
+          cat: "💎 形狀", name: "雙色愛心鑽石",
+          bg1: "#c7b3ff", bg2: "#efe6ff",
+          rows: [
+            "VVVVVVVVVVVVVVVVVV",
+            "VVVVYYYYYYYYYYVVVV",
+            "VVVYYRRYYYYRRYYVVV",
+            "VVYYRRRRYYRRRRYYVV",
+            "VVYRRRRRRRRRRRRYVV",
+            "VVYRRRRWWWWWRRRYVV",
+            "VVYRRRWWBBBBWRRYVV",
+            "VVYYRRWBBWWBWRYYVV",
+            "VVVYYRWWBBBBWYYVVV",
+            "VVVVYYRWWWWWRYVVVV",
+            "VVVVVYYRRRRRYYVVVV",
+            "VVVVVVYYRRRYYVVVVV",
+            "VVVVVVVYYRYYVVVVVV",
+            "VVVVVVVVYYYVVVVVVV",
+            "VVVVVVVVVVVVVVVVVV",
+            "YYYYYYYYYYYYYYYYYY",
+            "YVVYVVYVVYVVYVVYVV",
+            "YYYYYYYYYYYYYYYYYY",
+            "VVVVVVVVVVVVVVVVVV",
+            "VVVVVVVVVVVVVVVVVV"
+          ]
+        },
+        {
+          cat: "🐶 動物", name: "皇冠小白狗",
+          bg1: "#ffe099", bg2: "#fff5d6",
+          rows: [
+            "YYYYYYKPYYPKYYYYYY",
+            "YYYYYYKPPPPKYYYYYY",
+            "YYYYYYKKKKKKYYYYYY",
+            "YYYYYYYYYYYYYYYYYY",
+            "YYYYKKKYYYYKKKYYYY",
+            "YYYKWKWKKKKWKWKYYY",
+            "YYKWWWWWWWWWWWWKYY",
+            "YYKWWWKWWWKWWWWKYY",
+            "YYKWWWWKKKWWWWWKYY",
+            "OOOKWKKWWWKKWKKOOO",
+            "OOOOKWWRRRWWKOOOOO",
+            "OOOOKWRRRRRWKWWKOO",
+            "OOOOKWWRRRWWKWKWKO",
+            "OOOKWWWWWWWWWWWKKO",
+            "OOOKWWKWWWWKWWKOOO",
+            "OOOKWWKWKKWKWWKOOO",
+            "OOOOKKKOOOOOKKKOOO",
+            "OOOOOOOOOOOOOOOOOO",
+            "OOOOOOOOOOOOOOOOOO",
+            "OOOOOOOOOOOOOOOOOO"
+          ]
+        },
+        {
+          cat: "🌅 景觀", name: "海邊日落帆船",
+          bg1: "#ffb08a", bg2: "#ffe4d4",
+          rows: [
+            "OOOOOOOOOOOOOOOOOO",
+            "OOOOOOYYYYYYOOOOOO",
+            "OOOOOYYYYYYYYOOOOO",
+            "OOOOOYYYYYYYYOOOOO",
+            "YYYYYYWWYYYYYYYYYY",
+            "YYYYYYWWWYYYYYYYYY",
+            "YYYYYYWWWWYYYYYYYY",
+            "YYYYYYWWWWWYYYYYYY",
+            "YYYYYYWWWWWWYYYYYY",
+            "YYYYYYKKKKKKYYYYYY",
+            "RRRKKKKRRRRKKKKRRR",
+            "RRRRRKKKKKKKKRRRRR",
+            "NNNNNNNNNNNNNNNNNN",
+            "NNBBNNNNBBNNNNBBNN",
+            "NNNNNNNNNNNNNNNNNN",
+            "BBBBBBBBBBBBBBBBBB",
+            "BBWWBBBBWWBBBBWWBB",
+            "BBBBBBBBBBBBBBBBBB",
+            "NNNNNNNNNNNNNNNNNN",
+            "NNNNNNNNNNNNNNNNNN"
+          ]
+        },
+        {
+          cat: "🎨 名畫", name: "星空漩渦",
+          bg1: "#8ab4f8", bg2: "#d8e6ff",
+          rows: [
+            "NNNNNNNNNNNNNNYYYN",
+            "NNBBNNNNBBNNNNYYYN",
+            "NBBBBNNBBBBNNNYYYN",
+            "NNBBNNNNYYNNNNNNNN",
+            "NNNNNNBBYYBBNNNNNN",
+            "NNNNBBNNBBNNBBNNNN",
+            "NNBBBBBBBBBBBBNNNK",
+            "NNNNBBYYYYBBNNNNKK",
+            "NBBBBBBBBBBBBNNKKK",
+            "NNNNNNBBBBNNNNKKKK",
+            "YYNNNNNNNNNNNNKKKK",
+            "YNNNNNNNNNNNNNKKKK",
+            "NNNNNNNNNNNNNKKKKK",
+            "BBBBBBBBBBBBKKKKKK",
+            "NNBBNNNNBBNNKKKKKK",
+            "GGGGGGGGGGGGKKKKKK",
+            "GGGGGGKKGGGGKKKKKK",
+            "KKKKKKGGKKKKKKKKKK",
+            "KKKKKKKKKKKKKKKKKK",
+            "KKKKKKKKKKKKKKKKKK"
+          ]
+        },
+        {
+          cat: "🦊 動物", name: "森林小狐狸",
+          bg1: "#a8e6b8", bg2: "#e3faea",
+          rows: [
+            "GGGGGGGGGGGGGGGGGG",
+            "GGKKGGGGGGGGGGKKGG",
+            "GKOOKGGGGGGGGKOOKG",
+            "GKOOOKGGGGGGKOOOKG",
+            "GKOOOOKKKKKKOOOOKG",
+            "GKOOWOOOOOOOOOWOKG",
+            "GKOOOOOOOOOOOOOOKG",
+            "GKOOOKOOOOOOKOOOKG",
+            "GKKOOOOOOOOOOOOOKG",
+            "GGKWWOOOOOOOOOWKGG",
+            "GGKWWWWWWWWWWWWKGG",
+            "GGGKWWWWKKWWWWKGGG",
+            "GGGGKWWWWWWWWKGGGG",
+            "GGGGGGKKKKKKGGGGGG",
+            "CCCGGGGGGGGGGGGCCC",
+            "CCCCGGGGGGGGGGCCCC",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGCCCCGGGGGGGG",
+            "GGGGGGCCCCGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG"
+          ]
+        },
+        {
+          cat: "🧋 插畫", name: "台灣珍奶杯",
+          bg1: "#f9c5d5", bg2: "#ffe8ef",
+          rows: [
+            "BBBBBBBBBRRBBBBBBB",
+            "BBBBBBBBBRRBBBBBBB",
+            "BBBBBBBBBRRBBBBBBB",
+            "BBBBKKKKKKKKKKBBBB",
+            "BBBBKWWWWWWWWKBBBB",
+            "BBBBKWWWWWWWWKBBBB",
+            "BBBKKKKKKKKKKKKBBB",
+            "BBBKYYYYYYYYYYKBBB",
+            "BBBKYYKYYYYKYYKBBB",
+            "BBBKYYYYKKYYYYKBBB",
+            "BBBKYYOOOOOOYYKBBB",
+            "BBBKOOOOOOOOOOKBBB",
+            "BBBKOKOKOKOKOKKBBB",
+            "BBBKOKKOKOKKOKKBBB",
+            "BBBKOKOKOKOKOKKBBB",
+            "BBBBKKKKKKKKKKBBBB",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG",
+            "GGGGGGGGGGGGGGGGGG"
+          ]
+        }
+      ];
+
+      /* Audio */
+      const SCALE = [392, 440, 493.88, 587.33, 659.25, 783.99, 880];
+      let audioCtx = null, muted = false, noteIdx = 0;
+      function playTone(freq = null, dur = 0.06, type = "sine", vol = 0.065) {
+        if (muted) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        const f = freq || SCALE[(noteIdx++) % SCALE.length];
+        o.type = type; o.frequency.setValueAtTime(f, now);
+        o.frequency.exponentialRampToValueAtTime(f * 1.15, now + dur);
+        g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + dur + 0.01);
+      }
+
+      /* DOM */
+      const appEl = document.getElementById("app");
+      const artCanvas = document.getElementById("artCanvas");
+      const artCtx = artCanvas.getContext("2d");
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      const dockSlotsEl = document.getElementById("dockSlots");
+      const queueAreaEl = document.getElementById("queueArea");
+      const levelPill = document.getElementById("levelPill");
+      const themeChip = document.getElementById("themeChip");
+      const scoreVal = document.getElementById("scoreVal");
+      const addSlotBtn = document.getElementById("addSlotBtn");
+      const toastEl = document.getElementById("toast");
+
+      const state = {
+        levelIdx: 0,
+        score: 0,
+        rows: 40, cols: 36,
+        threadMult: 5,
+        grid: [], // rows x cols -> color char | null
+        slideY: 0, // visual sliding offset when bottom rows clear!
+        totalStitches: 0,
+        clearedStitches: 0,
+        maxSlots: 6,
+        extraSlotUsed: false,
+        dock: [], // [{ id, color, remain, isSuper }]
+        columns: [[], [], [], []],
+        boosters: { clear: 1, shuffle: 1, magnet: 1 },
+        threads: [],
+        popups: [], // floating +score popups!
+        puffs: [], // white smoke & star bursts when spool hits 0!
+        pullTimer: 0,
+        stuckTimer: 0,
+        mode: "title",
+        nextId: 1,
+        lastTs: 0
+      };
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1900);
+      }
+
+      function addScore(pts, x, y, color = "#ffd447") {
+        state.score += pts;
+        scoreVal.textContent = state.score.toLocaleString();
+        if (x !== undefined) {
+          state.popups.push({ x, y, text: `+${pts}`, color, life: 0, maxLife: 0.72 });
+        }
+      }
+
+      /* Build Spools with intentional duplicates so 3-color MERGE happens delightfully often! */
+      function buildSpoolsFromGrid(grid) {
+        const counts = {};
+        for (let r = 0; r < grid.length; r++) {
+          for (let c = 0; c < grid[r].length; c++) {
+            const ch = grid[r][c];
+            if (ch && PALETTE[ch]) counts[ch] = (counts[ch] || 0) + 1;
+          }
+        }
+        const mult = state.threadMult || 5;
+        const spools = [];
+        Object.entries(counts).forEach(([color, totalStitches]) => {
+          let left = totalStitches * mult;
+          // High juicy spool counts (400 / 800 / 240 style like the video!) while keeping 3-match merges lively
+          while (left > 0) {
+            let chunk;
+            if (left >= 800) chunk = Math.random() < 0.45 ? 800 : 400;
+            else if (left >= 400) chunk = 400;
+            else chunk = left;
+            spools.push({ id: state.nextId++, color, remain: chunk, initialRemain: chunk, isSuper: false, mystery: false });
+            left -= chunk;
+          }
+        });
+        spools.sort(() => Math.random() - 0.5);
+
+        // Ensure bottom-most row colors appear right on the front row
+        const botSet = new Set(grid[grid.length - 1].filter(Boolean));
+        const front = [], rest = [];
+        spools.forEach(s => {
+          if (front.length < 3 && botSet.has(s.color)) front.push(s);
+          else rest.push(s);
+        });
+        const ordered = [...front, ...rest];
+
+        const cols = [[], [], [], []];
+        ordered.forEach((s, i) => cols[i % 4].push(s));
+        cols.forEach(col => {
+          for (let i = 1; i < col.length; i++) {
+            if (Math.random() < 0.25) col[i].mystery = true;
+          }
+        });
+        return cols;
+      }
+
+      function applyThemeBg(t) {
+        // Keep calm slate-lavender woven frame so bright knit tapestries & toy bobbins pop cleanly
+      }
+
+      function loadLevel(idx) {
+        state.levelIdx = idx % THEMES.length;
+        const lv = THEMES[state.levelIdx];
+        applyThemeBg(lv);
+
+        state.grid = [];
+        lv.rows.forEach(r => {
+          const doubled = [];
+          r.split("").forEach(ch => { doubled.push(ch, ch); });
+          state.grid.push([...doubled]);
+          state.grid.push([...doubled]);
+        });
+        state.rows = state.grid.length;
+        state.cols = state.grid[0].length;
+        state.slideY = 0;
+        state.totalStitches = state.grid.flat().filter(Boolean).length;
+        state.clearedStitches = 0;
+        const lp0 = document.getElementById("levelProgress"); if (lp0) lp0.style.width = "0%";
+        state.maxSlots = 6;
+        state.extraSlotUsed = false;
+        state.dock = [];
+        state.threads = [];
+        state.popups = [];
+        state.puffs = [];
+        state.stuckTimer = 0;
+        state.boosters = { clear: 1, shuffle: 1, magnet: 1 };
+        state.columns = buildSpoolsFromGrid(state.grid);
+        state.mode = "playing";
+
+        const lt = document.getElementById("levelText"); if (lt) lt.textContent = `第 ${state.levelIdx + 1} 關`; else levelPill.textContent = `第 ${state.levelIdx + 1} 關`;
+        themeChip.textContent = `${lv.cat}｜${lv.name}`;
+        showToast(`第 ${state.levelIdx + 1} 關：${lv.cat} ${lv.name}`);
+        addSlotBtn.disabled = false;
+        document.getElementById("endOverlay").classList.add("hidden");
+        renderArt(); renderDock(); renderQueue(); updateHud();
+      }
+
+      /* Key Yarn Sort mechanic: check if bottom row is cleared -> slide ENTIRE tapestry DOWN! */
+      function collapseEmptyBottomRows() {
+        let collapsed = 0;
+        while (state.grid.length > 0 && state.grid[state.grid.length - 1].every(ch => !ch)) {
+          state.grid.pop();
+          state.grid.unshift(Array(state.cols).fill(null));
+          collapsed++;
+          if (collapsed > state.rows) break;
+        }
+        if (collapsed > 0) {
+          state.slideY = Math.min(28, collapsed * 14);
+        }
+      }
+
+      /* Exposed check: scan from bottom 2 rows upward, prioritizing bottom edge */
+      function findExposedStitch(color) {
+        for (let r = state.rows - 1; r >= 0; r--) {
+          for (let c = 0; c < state.cols; c++) {
+            if (state.grid[r][c] !== color) continue;
+            const exposed =
+              r === state.rows - 1 ||
+              !state.grid[r + 1][c] ||
+              (r > 0 && !state.grid[r - 1][c]) ||
+              (c > 0 && !state.grid[r][c - 1]) ||
+              (c < state.cols - 1 && !state.grid[r][c + 1]);
+            if (exposed) return { r, c };
+          }
+        }
+        return null;
+      }
+
+      function findAnyStitch(color) {
+        for (let r = state.rows - 1; r >= 0; r--) {
+          for (let c = 0; c < state.cols; c++) {
+            if (state.grid[r][c] === color) return { r, c };
+          }
+        }
+        return null;
+      }
+
+      /* Check & Execute 3-of-a-Kind MERGE in the dock! */
+      function checkTripleMerge() {
+        const groups = {};
+        state.dock.forEach((sp, i) => {
+          if (!groups[sp.color]) groups[sp.color] = [];
+          groups[sp.color].push(i);
+        });
+        for (const [color, indices] of Object.entries(groups)) {
+          if (indices.length >= 3) {
+            const pick3 = indices.slice(0, 3);
+            const sumRemain = pick3.reduce((acc, idx) => acc + state.dock[idx].remain, 0);
+            const keepIdx = pick3[0];
+            // Remove the other two in reverse order
+            const newDock = [];
+            state.dock.forEach((sp, idx) => {
+              if (idx === keepIdx) {
+                newDock.push({ id: state.nextId++, color, remain: sumRemain, isSuper: true });
+              } else if (!pick3.includes(idx)) {
+                newDock.push(sp);
+              }
+            });
+            state.dock = newDock;
+            // Celebratory merge chime & score burst!
+            playTone(587, 0.12, "triangle", 0.14);
+            setTimeout(() => playTone(784, 0.14, "triangle", 0.15), 80);
+            setTimeout(() => playTone(1046, 0.22, "sine", 0.16), 160);
+            const ar = artCanvas.getBoundingClientRect();
+            addScore(1500, ar.left + ar.width / 2, ar.bottom - 18, "#ffe066");
+            showToast(`✨ 三同色合成「⭐ 超級${PALETTE[color].name}線軸」！2倍速拆線！`);
+            renderDock();
+            return true;
+          }
+        }
+        return false;
+      }
+
+      /* Canvas Rendering: Lush Knitted Yarn Loops */
+      function drawYarnLoop(ctx, x, y, rx, ry, rot, col) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        // Subtle knit crevice shadow
+        ctx.fillStyle = col.shadow;
+        ctx.beginPath();
+        ctx.ellipse(0, ry * 0.14, rx * 1.03, ry * 0.98, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Crisp plush matte yarn petal
+        ctx.fillStyle = col.fill;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * 0.98, ry * 0.95, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Delicate wool fiber sheen
+        ctx.fillStyle = "rgba(255,255,255,0.22)";
+        ctx.beginPath();
+        ctx.ellipse(-rx * 0.18, -ry * 0.25, rx * 0.34, ry * 0.26, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = artCanvas.clientWidth || 340;
+        const h = artCanvas.clientHeight || 298;
+        artCanvas.width = Math.max(1, Math.floor(w * dpr));
+        artCanvas.height = Math.max(1, Math.floor(h * dpr));
+        artCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        fxCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        fxCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderArt();
+      }
+
+      function renderArt() {
+        const w = artCanvas.clientWidth || 340;
+        const h = artCanvas.clientHeight || 298;
+        artCtx.fillStyle = "#232026";
+        artCtx.fillRect(0, 0, w, h);
+
+        // Subtle woven backing
+        artCtx.strokeStyle = "rgba(255,255,255,0.05)";
+        artCtx.lineWidth = 1;
+        for (let y = 0; y < h; y += 8) {
+          artCtx.beginPath(); artCtx.moveTo(0, y); artCtx.lineTo(w, y); artCtx.stroke();
+        }
+
+        const cw = w / state.cols;
+        const ch = h / state.rows;
+        const rx = cw * 0.31;
+        const ry = ch * 0.56;
+
+        artCtx.save();
+        artCtx.translate(0, -state.slideY);
+        for (let r = 0; r < state.rows; r++) {
+          for (let c = 0; c < state.cols; c++) {
+            const key = state.grid[r] && state.grid[r][c];
+            if (!key || !PALETTE[key]) continue;
+            const col = PALETTE[key];
+            const cx = (c + 0.5) * cw;
+            const cy = (r + 0.5) * ch;
+            drawYarnLoop(artCtx, cx - cw * 0.22, cy, rx, ry, -0.34, col);
+            drawYarnLoop(artCtx, cx + cw * 0.22, cy, rx, ry, 0.34, col);
+          }
+        }
+        artCtx.restore();
+      }
+
+      function spawnPuffBurst(x, y) {
+        for (let i = 0; i < 8; i++) {
+          const ang = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+          const spd = 28 + Math.random() * 44;
+          state.puffs.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 12,
+            r: i % 2 === 0 ? 11 + Math.random() * 5 : 6 + Math.random() * 3,
+            star: i % 2 === 1,
+            life: 0, maxLife: 0.42
+          });
+        }
+      }
+
+      function spawnThreadFx(r, c, slotIdx, colorKey, isSuper) {
+        const ar = artCanvas.getBoundingClientRect();
+        const sx = ar.left + ((c + 0.5) / state.cols) * ar.width;
+        const sy = ar.top + ((r + 0.5) / state.rows) * ar.height;
+        const slotEl = dockSlotsEl.children[slotIdx];
+        if (!slotEl) return;
+        const dr = slotEl.getBoundingClientRect();
+        const tx = dr.left + dr.width / 2;
+        const ty = dr.top + dr.height / 2;
+        state.threads.push({
+          sx, sy, tx, ty,
+          color: PALETTE[colorKey].fill,
+          width: isSuper ? 6.5 : 4.5,
+          life: 0, maxLife: 0.24
+        });
+      }
+
+      function makeBobbinSVG(colorKey, remain, isFront, isMystery, isSuper, fillRatio = 0) {
+        if (isMystery) {
+          return `<svg viewBox="0 0 64 68" aria-hidden="true">
+            <ellipse cx="32" cy="60" rx="22" ry="7" fill="rgba(0,0,0,0.2)"/>
+            <path d="M12 46 Q12 56 32 56 Q52 56 52 46 L46 31 L18 31 Z" fill="#524d64" stroke="#312c3d" stroke-width="2.5"/>
+            <ellipse cx="32" cy="21" rx="22" ry="13" fill="#68637a" stroke="#312c3d" stroke-width="2.5"/>
+            <path d="M15 24 Q19 13 30 12" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="3" stroke-linecap="round"/>
+            <text x="32" y="27" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" stroke="#2a2636" stroke-width="3" paint-order="stroke" transform="rotate(-10 32 24)">?</text>
+            <text x="19" y="45" text-anchor="middle" font-size="11" font-weight="900" fill="#f0ecf8" transform="rotate(18 19 45)">?</text>
+            <text x="45" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#f0ecf8" transform="rotate(-22 45 44)">?</text>
+          </svg>`;
+        }
+        const col = PALETTE[colorKey];
+        const ringColor = isSuper ? "#ffd43b" : col.shadow;
+        // Coiled wool rings stacked up around the spool waist when active in dock!
+        if (fillRatio > 0) {
+          const rings = Math.max(1, Math.min(7, Math.round(fillRatio * 7)));
+          let coils = "";
+          for (let r = 0; r < rings; r++) {
+            const ry = 46 - r * 3.4;
+            coils += `<ellipse cx="32" cy="${ry.toFixed(1)}" rx="19" ry="6.2" fill="${col.fill}" stroke="${col.dark}" stroke-width="1.3"/>`;
+          }
+          return `<svg viewBox="0 0 64 72" aria-hidden="true">
+            <ellipse cx="32" cy="63" rx="21" ry="6.5" fill="rgba(0,0,0,0.22)"/>
+            <path d="M10 50 C10 62 54 62 54 50 L54 45 C54 56 10 56 10 45 Z" fill="${col.dark}" stroke="${ringColor}" stroke-width="2.2"/>
+            <ellipse cx="32" cy="45" rx="22" ry="10" fill="${col.fill}" stroke="${ringColor}" stroke-width="2.2"/>
+            ${coils}
+            <path d="M10 21 C10 31 54 31 54 21 L54 16 C54 26 10 26 10 16 Z" fill="${col.dark}" stroke="${ringColor}" stroke-width="2.2"/>
+            <ellipse cx="32" cy="16" rx="22" ry="11" fill="${col.fill}" stroke="${ringColor}" stroke-width="2.2"/>
+            <path d="M15 15 Q21 8.5 36 8" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="32" y="21.5" text-anchor="middle" font-size="17" font-weight="900" font-family="system-ui, sans-serif" fill="#ffffff" stroke="#1e1926" stroke-width="4.4" stroke-linejoin="round" paint-order="stroke">${remain}</text>
+          </svg>`;
+        }
+        if (isFront) {
+          return `<svg viewBox="0 0 64 70" aria-hidden="true">
+            <ellipse cx="32" cy="62" rx="22" ry="7" fill="rgba(0,0,0,0.22)"/>
+            <path d="M10 49 C10 61 54 61 54 49 L54 44 C54 55 10 55 10 44 Z" fill="${col.dark}" stroke="${ringColor}" stroke-width="2.4"/>
+            <ellipse cx="32" cy="44" rx="22" ry="10.5" fill="${col.fill}" stroke="${ringColor}" stroke-width="2.4"/>
+            <path d="M17 24 Q20 36 16 44 Q32 49 48 44 Q44 36 47 24 Z" fill="${col.dark}" stroke="${ringColor}" stroke-width="2.2"/>
+            <path d="M21 26 Q23 36 20 42" fill="none" stroke="${col.light}" stroke-width="2.6" stroke-linecap="round" opacity="0.58"/>
+            <path d="M10 21 C10 31 54 31 54 21 L54 17 C54 27 10 27 10 17 Z" fill="${col.dark}" stroke="${ringColor}" stroke-width="2.4"/>
+            <ellipse cx="32" cy="17" rx="22" ry="11.5" fill="${col.fill}" stroke="${ringColor}" stroke-width="2.4"/>
+            <path d="M15 16 Q21 9 36 8.5" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3" stroke-linecap="round"/>
+            <text x="32" y="22.5" text-anchor="middle" font-size="17.5" font-weight="900" font-family="system-ui, sans-serif" fill="#ffffff" stroke="#1e1926" stroke-width="4.4" stroke-linejoin="round" paint-order="stroke">${remain}</text>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 64 60" aria-hidden="true">
+          <ellipse cx="32" cy="51" rx="22" ry="7" fill="rgba(0,0,0,0.2)"/>
+          <path d="M10 35 C10 49 54 49 54 35 L54 24 C54 38 10 38 10 24 Z" fill="${col.dark}" stroke="${ringColor}" stroke-width="2.5"/>
+          <ellipse cx="32" cy="24" rx="22" ry="13.5" fill="${col.fill}" stroke="${ringColor}" stroke-width="2.5"/>
+          <path d="M15 22 Q21 14 37 13.5" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round"/>
+          <text x="32" y="29.5" text-anchor="middle" font-size="17" font-weight="900" font-family="system-ui, sans-serif" fill="#ffffff" stroke="#1e1926" stroke-width="4.2" stroke-linejoin="round" paint-order="stroke">${remain}</text>
+        </svg>`;
+      }
+
+      function renderDock() {
+        dockSlotsEl.innerHTML = "";
+        for (let i = 0; i < state.maxSlots; i++) {
+          const slot = document.createElement("div");
+          const sp = state.dock[i];
+          slot.className = "slot" + (sp && sp.isSuper ? " super-glow" : "");
+          if (sp) {
+            if (!sp.initialRemain) sp.initialRemain = sp.remain;
+            const ratio = Math.max(0.18, Math.min(1, 1 - (sp.remain / sp.initialRemain) + 0.18));
+            const btn = document.createElement("div");
+            btn.className = "spool-btn in-dock" + (sp.isSuper ? " super" : "");
+            btn.innerHTML = (sp.isSuper ? '<span class="star-mark">⭐</span>' : '') + makeBobbinSVG(sp.color, sp.remain, true, false, sp.isSuper, ratio);
+            slot.appendChild(btn);
+          }
+          dockSlotsEl.appendChild(slot);
+        }
+      }
+
+      function renderQueue() {
+        queueAreaEl.innerHTML = "";
+        state.columns.forEach((col, colIdx) => {
+          const div = document.createElement("div");
+          div.className = "col";
+          if (col.length === 0) {
+            const e = document.createElement("div");
+            e.className = "col-empty"; e.textContent = "清空";
+            div.appendChild(e);
+          } else {
+            col.slice(0, 4).forEach((sp, rIdx) => {
+              const isFront = rIdx === 0;
+              if (isFront) sp.mystery = false;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "spool-btn " + (isFront ? "front" : "locked");
+              btn.innerHTML = makeBobbinSVG(sp.color, sp.remain, isFront, sp.mystery && !isFront, false);
+              if (isFront) btn.addEventListener("click", () => pickSpool(colIdx));
+              div.appendChild(btn);
+            });
+          }
+          queueAreaEl.appendChild(div);
+        });
+      }
+
+      function pickSpool(colIdx) {
+        if (state.mode !== "playing") return;
+        const col = state.columns[colIdx];
+        if (!col || col.length === 0) return;
+        if (state.dock.length >= state.maxSlots) {
+          playTone(180, 0.12, "sawtooth", 0.08);
+          showToast("線軸槽滿了！湊 3 個同色即可合成空位！");
+          return;
+        }
+        const sp = col.shift();
+        sp.mystery = false;
+        state.dock.push(sp);
+        state.stuckTimer = 0;
+        playTone(350, 0.07, "sine", 0.08);
+        // Check 3-of-a-kind merge!
+        checkTripleMerge();
+        renderDock(); renderQueue();
+      }
+
+      function updateHud() {
+        document.getElementById("cntClear").textContent = state.boosters.clear;
+        document.getElementById("cntShuffle").textContent = state.boosters.shuffle;
+        document.getElementById("cntMagnet").textContent = state.boosters.magnet;
+        document.getElementById("boostClear").disabled = state.boosters.clear <= 0;
+        document.getElementById("boostShuffle").disabled = state.boosters.shuffle <= 0;
+        document.getElementById("boostMagnet").disabled = state.boosters.magnet <= 0;
+      }
+
+      function loop(ts) {
+        if (!state.lastTs) state.lastTs = ts;
+        const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+        state.lastTs = ts;
+
+        if (state.slideY > 0.1) {
+          state.slideY = Math.max(0, state.slideY - dt * 110);
+          renderArt();
+        }
+
+        if (state.mode === "playing") {
+          state.pullTimer -= dt;
+          if (state.pullTimer <= 0) {
+            let changed = false;
+            // Pull simultaneously from ALL matching spools in rapid waterfall streams (super spools pull 2x!)
+            const mult = state.threadMult || 5;
+            for (let i = state.dock.length - 1; i >= 0; i--) {
+              const sp = state.dock[i];
+              const pulls = sp.isSuper ? 6 : 3;
+              for (let k = 0; k < pulls; k++) {
+                if (sp.remain <= 0) break;
+                const m = findExposedStitch(sp.color);
+                if (!m) break;
+                state.grid[m.r][m.c] = null;
+                state.clearedStitches++;
+                sp.remain = Math.max(0, sp.remain - mult);
+                if (k < 2) spawnThreadFx(m.r, m.c, i, sp.color, sp.isSuper);
+                changed = true;
+                if (sp.remain <= 0) {
+                  const slotEl = dockSlotsEl.children[i];
+                  if (slotEl) {
+                    const sr = slotEl.getBoundingClientRect();
+                    spawnPuffBurst(sr.left + sr.width / 2, sr.top + sr.height / 2);
+                  }
+                  const ar = artCanvas.getBoundingClientRect();
+                  addScore(sp.isSuper ? 1850 : 950, ar.left + ar.width * (0.28 + Math.random() * 0.44), ar.top + 68 + Math.random() * 34, Math.random() < 0.5 ? "#ffe066" : "#ff85b3");
+                  state.dock.splice(i, 1);
+                  break;
+                }
+              }
+            }
+            if (changed) {
+              playTone(null, 0.045, "sine", 0.04);
+              addScore(110);
+              collapseEmptyBottomRows();
+              const lp = document.getElementById("levelProgress");
+              if (lp && state.totalStitches > 0) lp.style.width = Math.min(100, Math.round((state.clearedStitches / state.totalStitches) * 100)) + "%";
+              renderArt();
+              renderDock();
+            }
+            state.pullTimer = 0.045;
+          }
+
+          // Check win
+          if (state.clearedStitches >= state.totalStitches) {
+            state.mode = "win";
+            playTone(587, 0.15); setTimeout(() => playTone(784, 0.2), 110);
+            const lv = THEMES[state.levelIdx];
+            document.getElementById("endTitle").textContent = "🎉 完美拆完啦！";
+            document.getElementById("endDesc").textContent = `《${lv.name}》已完成！累計分數 ⭐ ${state.score.toLocaleString()}`;
+            document.getElementById("nextBtn").textContent = "▶ 挑戰下一幅主題";
+            document.getElementById("endOverlay").classList.remove("hidden");
+          } else if (state.dock.length >= state.maxSlots && !state.dock.some(sp => Boolean(findExposedStitch(sp.color)))) {
+            state.stuckTimer += dt;
+            if (state.stuckTimer > 1.3) {
+              state.mode = "lose";
+              playTone(160, 0.2, "sawtooth", 0.09);
+              document.getElementById("endTitle").textContent = "😵 線軸槽滿了！";
+              document.getElementById("endDesc").textContent = "找不到可拆的外層毛線，試試「+擴充槽」或「磁鐵」救場，並多湊 3 個同色合成！";
+              document.getElementById("nextBtn").textContent = "↺ 再戰本關";
+              document.getElementById("endOverlay").classList.remove("hidden");
+            }
+          } else {
+            state.stuckTimer = 0;
+          }
+        }
+
+        // Draw flying curved yarn strands + score popups
+        fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = state.threads.length - 1; i >= 0; i--) {
+          const t = state.threads[i];
+          t.life += dt;
+          const a = Math.max(0, 1 - t.life / t.maxLife);
+          const mx = (t.sx + t.tx) / 2 + Math.sin(t.life * 26) * 12;
+          const my = (t.sy + t.ty) / 2 - 14;
+          fxCtx.save();
+          fxCtx.globalAlpha = a;
+          fxCtx.strokeStyle = "rgba(0,0,0,0.22)";
+          fxCtx.lineWidth = t.width + 2;
+          fxCtx.lineCap = "round";
+          fxCtx.beginPath(); fxCtx.moveTo(t.sx, t.sy + 2); fxCtx.quadraticCurveTo(mx, my + 2, t.tx, t.ty + 2); fxCtx.stroke();
+          fxCtx.strokeStyle = t.color;
+          fxCtx.lineWidth = t.width;
+          fxCtx.beginPath(); fxCtx.moveTo(t.sx, t.sy); fxCtx.quadraticCurveTo(mx, my, t.tx, t.ty); fxCtx.stroke();
+          fxCtx.restore();
+          if (t.life >= t.maxLife) state.threads.splice(i, 1);
+        }
+
+        for (let i = state.popups.length - 1; i >= 0; i--) {
+          const p = state.popups[i];
+          p.life += dt; p.y -= 42 * dt;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, 1 - p.life / p.maxLife);
+          fxCtx.font = "900 18px system-ui, sans-serif";
+          fxCtx.textAlign = "center";
+          fxCtx.strokeStyle = "#4d1a66"; fxCtx.lineWidth = 4; fxCtx.lineJoin = "round"; fxCtx.strokeText(p.text, p.x, p.y);
+          fxCtx.fillStyle = p.color; fxCtx.fillText(p.text, p.x, p.y);
+          fxCtx.restore();
+          if (p.life >= p.maxLife) state.popups.splice(i, 1);
+        }
+
+        for (let i = state.puffs.length - 1; i >= 0; i--) {
+          const pf = state.puffs[i];
+          pf.life += dt;
+          pf.x += pf.vx * dt;
+          pf.y += pf.vy * dt;
+          const a = Math.max(0, 1 - pf.life / pf.maxLife);
+          fxCtx.save();
+          fxCtx.globalAlpha = a;
+          if (pf.star) {
+            fxCtx.fillStyle = "#ffe042";
+            fxCtx.beginPath();
+            fxCtx.arc(pf.x, pf.y, pf.r * 0.85, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            fxCtx.fillStyle = "#ffffff";
+            fxCtx.beginPath();
+            fxCtx.arc(pf.x, pf.y, pf.r * (0.7 + (1 - a) * 0.45), 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+          if (pf.life >= pf.maxLife) state.puffs.splice(i, 1);
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      /* Boosters */
+      addSlotBtn.addEventListener("click", () => {
+        if (state.mode !== "playing" || state.extraSlotUsed) return;
+        state.extraSlotUsed = true;
+        state.maxSlots++;
+        addSlotBtn.disabled = true;
+        playTone(660, 0.12);
+        showToast("已擴充第 7 格線軸槽！");
+        renderDock();
+      });
+
+      document.getElementById("boostClear").addEventListener("click", () => {
+        if (state.mode !== "playing" || state.boosters.clear <= 0) return;
+        if (state.dock.length === 0) { showToast("先點一個線軸到槽位裡！"); return; }
+        state.boosters.clear--;
+        const sp = state.dock.shift();
+        let left = sp.remain;
+        while (left > 0) {
+          const m = findAnyStitch(sp.color);
+          if (!m) break;
+          state.grid[m.r][m.c] = null; state.clearedStitches++; left--;
+        }
+        collapseEmptyBottomRows();
+        addScore(800);
+        playTone(784, 0.12);
+        showToast(`超級拆線已清空 ${PALETTE[sp.color].name} 色！`);
+        renderArt(); renderDock(); updateHud();
+      });
+
+      document.getElementById("boostShuffle").addEventListener("click", () => {
+        if (state.mode !== "playing" || state.boosters.shuffle <= 0) return;
+        state.boosters.shuffle--;
+        const flat = state.columns.flat().sort(() => Math.random() - 0.5);
+        state.columns = [[], [], [], []];
+        flat.forEach((s, i) => state.columns[i % 4].push(s));
+        playTone(520, 0.1);
+        showToast("線軸已重新洗牌！");
+        renderQueue(); updateHud();
+      });
+
+      document.getElementById("boostMagnet").addEventListener("click", () => {
+        if (state.mode !== "playing" || state.boosters.magnet <= 0) return;
+        if (state.dock.length === 0) { showToast("先點一個線軸到槽位裡！"); return; }
+        state.boosters.magnet--;
+        let pulled = 0;
+        for (let i = state.dock.length - 1; i >= 0; i--) {
+          const sp = state.dock[i];
+          while (sp.remain > 0 && pulled < 28) {
+            const m = findAnyStitch(sp.color);
+            if (!m) break;
+            state.grid[m.r][m.c] = null; state.clearedStitches++; sp.remain--; pulled++;
+          }
+          if (sp.remain <= 0) state.dock.splice(i, 1);
+        }
+        collapseEmptyBottomRows();
+        addScore(pulled * 30);
+        playTone(698, 0.12);
+        showToast(`磁鐵吸走 ${pulled} 針毛線！`);
+        renderArt(); renderDock(); updateHud();
+      });
+
+      document.getElementById("startBtn").addEventListener("click", () => {
+        document.getElementById("startOverlay").classList.add("hidden");
+        loadLevel(0);
+      });
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (state.mode === "win") loadLevel(state.levelIdx + 1);
+        else loadLevel(state.levelIdx);
+      });
+      document.getElementById("replayBtn").addEventListener("click", () => loadLevel(state.levelIdx));
+      document.getElementById("restartBtn").addEventListener("click", () => loadLevel(state.levelIdx));
+      document.getElementById("muteBtn").addEventListener("click", () => {
+        muted = !muted;
+        document.getElementById("muteBtn").textContent = muted ? "🔇" : "🔊";
+      });
+
+      window.addEventListener("resize", resizeCanvases);
+      window.addEventListener("load", () => {
+        const lv = THEMES[0];
+        applyThemeBg(lv);
+        state.grid = [];
+        lv.rows.forEach(r => {
+          const doubled = [];
+          r.split("").forEach(ch => { doubled.push(ch, ch); });
+          state.grid.push([...doubled]);
+          state.grid.push([...doubled]);
+        });
+        state.rows = state.grid.length;
+        state.cols = state.grid[0].length;
+        resizeCanvases();
+        renderDock();
+        for (let i = state.puffs.length - 1; i >= 0; i--) {
+          const pf = state.puffs[i];
+          pf.life += dt;
+          pf.x += pf.vx * dt;
+          pf.y += pf.vy * dt;
+          const a = Math.max(0, 1 - pf.life / pf.maxLife);
+          fxCtx.save();
+          fxCtx.globalAlpha = a;
+          if (pf.star) {
+            fxCtx.fillStyle = "#ffe042";
+            fxCtx.beginPath();
+            fxCtx.arc(pf.x, pf.y, pf.r * 0.85, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            fxCtx.fillStyle = "#ffffff";
+            fxCtx.beginPath();
+            fxCtx.arc(pf.x, pf.y, pf.r * (0.7 + (1 - a) * 0.45), 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+          if (pf.life >= pf.maxLife) state.puffs.splice(i, 1);
+        }
+
+        requestAnimationFrame(loop);
+      });
+    })();
+  </script>
+</body>
+</html>
